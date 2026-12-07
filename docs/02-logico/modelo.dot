@@ -1,0 +1,31 @@
+digraph Logico {
+graph [rankdir=LR, bgcolor="white", nodesep=0.5, ranksep=1.1];
+node [shape=plain, fontname="Arial"];
+edge [fontname="Arial", fontsize=10];
+marca [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>marca</B></TD></TR><TR><TD ALIGN="LEFT">PK cod_marca : INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome : TEXT NOT NULL</TD></TR></TABLE>>];
+modelo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>modelo</B></TD></TR><TR><TD ALIGN="LEFT">PK cod_modelo : INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">carroceria : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK cod_marca : INTEGER NOT NULL</TD></TR></TABLE>>];
+estacionamento [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>estacionamento</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">endereco : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">capacidade : INTEGER NOT NULL</TD></TR></TABLE>>];
+funcionario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>funcionario</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">matricula : TEXT NOT NULL</TD></TR></TABLE>>];
+cliente [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>cliente</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">codigo : TEXT NOT NULL</TD></TR></TABLE>>];
+veiculo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>veiculo</B></TD></TR><TR><TD ALIGN="LEFT">PK placa : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK cod_modelo : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK cliente_id : INTEGER</TD></TR></TABLE>>];
+tarifa [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>tarifa</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">inicio : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">valor_hora_centavos : INTEGER NOT NULL</TD></TR></TABLE>>];
+loja [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>loja</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">codigo : TEXT NOT NULL</TD></TR></TABLE>>];
+contrato [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>contrato</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">FK cliente_id : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK placa : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">inicio : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">fim : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">valor_mensal_centavos : INTEGER NOT NULL</TD></TR></TABLE>>];
+mensalidade [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>mensalidade</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">FK contrato_id : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">ano : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">mes : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">vencimento : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">data_pagamento : TEXT</TD></TR></TABLE>>];
+estadia [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>estadia</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">FK placa : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK funcionario_id : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">entrada : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">saida : TEXT</TD></TR><TR><TD ALIGN="LEFT">FK loja_id : INTEGER</TD></TR></TABLE>>];
+pagamento [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>pagamento</B></TD></TR><TR><TD ALIGN="LEFT">PK FK estadia_id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">forma : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">valor_centavos : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK funcionario_id : INTEGER NOT NULL</TD></TR></TABLE>>];
+ocorrencia [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="lightblue"><B>ocorrencia</B></TD></TR><TR><TD ALIGN="LEFT">PK id : INTEGER</TD></TR><TR><TD ALIGN="LEFT">data_hora : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">tipo : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">descricao : TEXT NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK estadia_id : INTEGER NOT NULL</TD></TR><TR><TD ALIGN="LEFT">FK funcionario_id : INTEGER NOT NULL</TD></TR></TABLE>>];
+modelo -> marca [label="cod_marca → cod_marca"];
+veiculo -> cliente [label="cliente_id → id"];
+veiculo -> modelo [label="cod_modelo → cod_modelo"];
+contrato -> veiculo [label="placa → placa"];
+contrato -> cliente [label="cliente_id → id"];
+mensalidade -> contrato [label="contrato_id → id"];
+estadia -> loja [label="loja_id → id"];
+estadia -> funcionario [label="funcionario_id → id"];
+estadia -> veiculo [label="placa → placa"];
+pagamento -> funcionario [label="funcionario_id → id"];
+pagamento -> estadia [label="estadia_id → id"];
+ocorrencia -> funcionario [label="funcionario_id → id"];
+ocorrencia -> estadia [label="estadia_id → id"];
+}
