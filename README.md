@@ -1,1 +1,0 @@
-# Banco-de-Dados-para-Controle-de-Estacionamento---A3---Modelagem-de-Software
